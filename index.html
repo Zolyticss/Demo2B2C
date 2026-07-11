@@ -1,0 +1,1876 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Verdóra — Considered goods, consciously made</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Verdóra — a premium marketplace for sustainably sourced home, kitchen and lifestyle goods."
+    />
+
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <!-- AOS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css"
+      rel="stylesheet"
+    />
+    <!-- Swiper -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <style>
+      :root {
+        --paper: #f5f6f1;
+        --paper-dim: #edeee6;
+        --ink: #14261f;
+        --ink-soft: #1d362c;
+        --brass: #b8873b;
+        --brass-soft: #ddbd84;
+        --clay: #c74b3c;
+        --stone: #41463f;
+        --stone-soft: #82897f;
+        --line: #deddd1;
+        --white: #ffffff;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --radius-sm: 10px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Manrope", sans-serif;
+        background: var(--paper);
+        color: var(--stone);
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .display-font {
+        font-family: "Fraunces", serif;
+        color: var(--ink);
+        letter-spacing: -0.01em;
+      }
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+      a {
+        text-decoration: none;
+      }
+      .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--brass);
+        font-weight: 500;
+      }
+      .section-pad {
+        padding: 5.5rem 0;
+      }
+      @media (max-width: 768px) {
+        .section-pad {
+          padding: 3.25rem 0;
+        }
+      }
+
+      /* stitch divider - signature texture */
+      .stitch-divider {
+        height: 1px;
+        width: 100%;
+        background-image: linear-gradient(
+          to right,
+          var(--line) 55%,
+          transparent 45%
+        );
+        background-size: 14px 1px;
+        background-repeat: repeat-x;
+      }
+
+      /* ===== Announcement bar ===== */
+      .announce {
+        background: var(--ink);
+        color: var(--paper-dim);
+        font-size: 0.78rem;
+        letter-spacing: 0.03em;
+        padding: 0.5rem 0;
+      }
+      .announce .bi {
+        color: var(--brass-soft);
+      }
+
+      /* ===== Navbar ===== */
+      .navbar-custom {
+        background: rgba(245, 246, 241, 0.85);
+        backdrop-filter: blur(14px) saturate(160%);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        border-bottom: 1px solid var(--line);
+        padding: 0.9rem 0;
+        transition: all 0.3s ease;
+      }
+      .brand-mark {
+        font-family: "Fraunces", serif;
+        font-size: 1.55rem;
+        font-weight: 600;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+      .brand-mark span {
+        color: var(--brass);
+      }
+      .nav-link-custom {
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--ink) !important;
+        padding: 0.5rem 1rem !important;
+        position: relative;
+      }
+      .nav-link-custom::after {
+        content: "";
+        position: absolute;
+        left: 1rem;
+        right: 1rem;
+        bottom: 0.15rem;
+        height: 1.5px;
+        background: var(--brass);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.25s ease;
+      }
+      .nav-link-custom:hover::after {
+        transform: scaleX(1);
+      }
+      .icon-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: var(--white);
+        position: relative;
+        transition: all 0.25s ease;
+      }
+      .icon-btn:hover {
+        border-color: var(--brass);
+        color: var(--brass);
+        transform: translateY(-2px);
+      }
+      .badge-count {
+        position: absolute;
+        top: -4px;
+        right: -4px;
+        background: var(--clay);
+        color: #fff;
+        font-size: 0.62rem;
+        font-weight: 700;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      /* ===== Hero ===== */
+      .hero {
+        position: relative;
+        padding-top: 7.5rem;
+        padding-bottom: 3rem;
+        overflow: hidden;
+      }
+      .hero-blob {
+        position: absolute;
+        width: 640px;
+        height: 640px;
+        border-radius: 44% 56% 62% 38%/48% 42% 58% 52%;
+        background: linear-gradient(150deg, #e7d9bc, #cfe0c9 60%, #b8873b22);
+        top: -120px;
+        right: -160px;
+        z-index: 0;
+        filter: blur(2px);
+        animation: blobmove 12s ease-in-out infinite;
+      }
+      @keyframes blobmove {
+        0%,
+        100% {
+          border-radius: 44% 56% 62% 38%/48% 42% 58% 52%;
+        }
+        50% {
+          border-radius: 58% 42% 40% 60%/54% 60% 40% 46%;
+        }
+      }
+      .hero-img-wrap {
+        position: relative;
+        z-index: 1;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: 0 30px 60px -20px rgba(20, 38, 31, 0.28);
+      }
+      .hero-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+      .hero-tag {
+        position: absolute;
+        bottom: -22px;
+        left: -22px;
+        background: var(--white);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.2rem;
+        box-shadow: 0 18px 40px -14px rgba(20, 38, 31, 0.25);
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+      }
+      .hero-tag .num {
+        font-family: "Fraunces", serif;
+        font-size: 1.6rem;
+        color: var(--ink);
+        font-weight: 600;
+      }
+      .hero-headline {
+        font-size: clamp(2.4rem, 4.6vw, 3.9rem);
+        line-height: 1.06;
+        font-weight: 500;
+      }
+      .hero-headline em {
+        font-style: italic;
+        color: var(--brass);
+        font-weight: 400;
+      }
+      .btn-ink {
+        background: var(--ink);
+        color: var(--paper);
+        border: 1px solid var(--ink);
+        border-radius: 100px;
+        padding: 0.85rem 1.9rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+      }
+      .btn-ink:hover {
+        background: transparent;
+        color: var(--ink);
+      }
+      .btn-outline-ink {
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        border-radius: 100px;
+        padding: 0.85rem 1.7rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        background: transparent;
+        transition: all 0.3s ease;
+      }
+      .btn-outline-ink:hover {
+        background: var(--ink);
+        color: var(--paper);
+      }
+      /* ripple */
+      .ripple {
+        position: relative;
+        overflow: hidden;
+      }
+      .ripple:after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(184, 135, 59, 0.35);
+        width: 0;
+        height: 0;
+        left: var(--rx, 50%);
+        top: var(--ry, 50%);
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.5s ease,
+          height 0.5s ease,
+          opacity 0.6s ease;
+        opacity: 0;
+        pointer-events: none;
+      }
+      .ripple:active:after {
+        width: 260px;
+        height: 260px;
+        opacity: 1;
+        transition: 0s;
+      }
+
+      .trust-strip {
+        border-top: 1px solid var(--line);
+        margin-top: 3.2rem;
+        padding-top: 1.6rem;
+      }
+      .trust-strip .item {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--stone);
+      }
+      .trust-strip .bi {
+        color: var(--brass);
+        font-size: 1.2rem;
+      }
+
+      /* ===== Category grid (asymmetric, signature) ===== */
+      .cat-tile {
+        position: relative;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        height: 100%;
+        min-height: 190px;
+        display: flex;
+        align-items: flex-end;
+        color: #fff;
+        isolation: isolate;
+      }
+      .cat-tile img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+        z-index: -1;
+      }
+      .cat-tile:hover img {
+        transform: scale(1.08);
+      }
+      .cat-tile::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(20, 38, 31, 0.78),
+          rgba(20, 38, 31, 0.05) 60%
+        );
+        z-index: -1;
+      }
+      .cat-tile .p {
+        padding: 1.4rem;
+      }
+      .cat-tile .p small {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        color: var(--brass-soft);
+        text-transform: uppercase;
+      }
+      .cat-tile .p h5 {
+        color: #fff;
+        margin: 0.2rem 0 0;
+        font-size: 1.25rem;
+      }
+      .cat-tile.tall {
+        min-height: 400px;
+      }
+
+      /* ===== Section heading ===== */
+      .section-head {
+        margin-bottom: 2.6rem;
+      }
+      .section-head h2 {
+        font-size: clamp(1.8rem, 3vw, 2.5rem);
+        font-weight: 500;
+        margin-top: 0.4rem;
+      }
+      .section-head .sub {
+        color: var(--stone-soft);
+        max-width: 520px;
+      }
+
+      /* ===== Flash sale ===== */
+      .flash-band {
+        background: var(--ink);
+        border-radius: var(--radius-lg);
+        color: var(--paper);
+        padding: 3rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .flash-band::before {
+        content: "";
+        position: absolute;
+        right: -60px;
+        top: -60px;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(184, 135, 59, 0.35),
+          transparent 70%
+        );
+      }
+      .countdown {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+      }
+      .countdown .box {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: var(--radius-sm);
+        width: 74px;
+        height: 74px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .countdown .box b {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 1.5rem;
+        font-weight: 500;
+      }
+      .countdown .box span {
+        font-size: 0.62rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--brass-soft);
+      }
+
+      /* ===== Product card w/ harvest ticket ===== */
+      .product-card {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+        height: 100%;
+      }
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 26px 46px -22px rgba(20, 38, 31, 0.25);
+      }
+      .product-media {
+        position: relative;
+        aspect-ratio: 1/1;
+        overflow: hidden;
+        background: var(--paper-dim);
+      }
+      .product-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        inset: 0;
+        transition:
+          opacity 0.4s ease,
+          transform 0.5s ease;
+      }
+      .product-media img.img-b {
+        opacity: 0;
+      }
+      .product-card:hover .product-media img.img-a {
+        opacity: 0;
+        transform: scale(1.04);
+      }
+      .product-card:hover .product-media img.img-b {
+        opacity: 1;
+        transform: scale(1.04);
+      }
+      .badge-discount {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: var(--clay);
+        color: #fff;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 0.3rem 0.55rem;
+        border-radius: 6px;
+        z-index: 2;
+      }
+      .badge-stock {
+        position: absolute;
+        top: 12px;
+        right: 52px;
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--stone-soft);
+        z-index: 2;
+      }
+      .wish-btn {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--ink);
+        z-index: 2;
+        transition: all 0.25s ease;
+      }
+      .wish-btn:hover {
+        color: var(--clay);
+        transform: scale(1.08);
+      }
+      .wish-btn.active {
+        color: var(--clay);
+      }
+      .quickview-btn {
+        position: absolute;
+        left: 50%;
+        bottom: -50px;
+        transform: translateX(-50%);
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        border-radius: 100px;
+        padding: 0.55rem 1.1rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+        transition: bottom 0.3s ease;
+        z-index: 2;
+      }
+      .product-card:hover .quickview-btn {
+        bottom: 14px;
+      }
+      .product-body {
+        padding: 1.1rem 1.2rem 1.3rem;
+        position: relative;
+      }
+      .brand-label {
+        font-size: 0.7rem;
+        color: var(--stone-soft);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-weight: 700;
+      }
+      .product-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 0.15rem 0 0.35rem;
+      }
+      .rating-row {
+        font-size: 0.78rem;
+        color: var(--brass);
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        margin-bottom: 0.5rem;
+      }
+      .rating-row span {
+        color: var(--stone-soft);
+      }
+      .price-row {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+      .price-now {
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 500;
+        color: var(--ink);
+        font-size: 1.05rem;
+      }
+      .price-old {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--stone-soft);
+        text-decoration: line-through;
+      }
+      /* harvest ticket ribbon */
+      .ticket {
+        position: absolute;
+        top: -18px;
+        right: 16px;
+        background: var(--brass);
+        color: #fff;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 500;
+        padding: 0.35rem 0.6rem;
+        border-radius: 5px;
+        box-shadow: 0 8px 16px -6px rgba(184, 135, 59, 0.55);
+      }
+      .ticket::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -5px;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-left: 5px solid transparent;
+        border-right: 5px solid transparent;
+        border-top: 5px solid var(--brass);
+      }
+      .add-cart-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.25s ease;
+      }
+      .add-cart-btn:hover {
+        background: var(--brass);
+      }
+
+      /* ===== Why choose us ===== */
+      .feature-item {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 1.8rem;
+        height: 100%;
+      }
+      .feature-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 14px;
+        background: var(--paper-dim);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--brass);
+        font-size: 1.4rem;
+        margin-bottom: 1rem;
+      }
+
+      /* ===== Brands ===== */
+      .brand-strip {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 1.6rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 90px;
+        font-family: "Fraunces", serif;
+        color: var(--stone-soft);
+        font-size: 1.15rem;
+        filter: grayscale(1);
+        opacity: 0.7;
+        transition: all 0.3s ease;
+      }
+      .brand-strip:hover {
+        filter: none;
+        opacity: 1;
+        color: var(--ink);
+      }
+
+      /* ===== Testimonials ===== */
+      .testi-card {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        padding: 2rem;
+        height: 100%;
+      }
+      .testi-stars {
+        color: var(--brass);
+        font-size: 0.85rem;
+        margin-bottom: 0.9rem;
+      }
+      .testi-quote {
+        font-family: "Fraunces", serif;
+        font-size: 1.1rem;
+        color: var(--ink);
+        font-style: italic;
+        line-height: 1.5;
+      }
+      .testi-person {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        margin-top: 1.3rem;
+      }
+      .testi-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      /* ===== Instagram gallery ===== */
+      .insta-tile {
+        position: relative;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        aspect-ratio: 1/1;
+      }
+      .insta-tile img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+      .insta-tile:hover img {
+        transform: scale(1.1);
+      }
+      .insta-tile::after {
+        content: "\f439";
+        font-family: "bootstrap-icons";
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(20, 38, 31, 0);
+        color: #fff;
+        font-size: 1.4rem;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+      .insta-tile:hover::after {
+        background: rgba(20, 38, 31, 0.45);
+        opacity: 1;
+      }
+
+      /* ===== Newsletter ===== */
+      .newsletter {
+        background: linear-gradient(135deg, var(--ink), var(--ink-soft));
+        border-radius: var(--radius-lg);
+        padding: 3.2rem;
+        color: var(--paper);
+        position: relative;
+        overflow: hidden;
+      }
+      .newsletter input.form-control {
+        border-radius: 100px 0 0 100px;
+        border: none;
+        padding: 0.9rem 1.3rem;
+      }
+      .newsletter .btn-ink {
+        border-radius: 0 100px 100px 0;
+      }
+
+      /* ===== Footer ===== */
+      footer {
+        background: var(--ink);
+        color: #c9cfc7;
+        padding: 4rem 0 1.5rem;
+      }
+      footer h6 {
+        color: #fff;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 1.1rem;
+      }
+      footer a {
+        color: #b7bfb4;
+        transition: color 0.2s ease;
+        font-size: 0.92rem;
+      }
+      footer a:hover {
+        color: var(--brass-soft);
+      }
+      .social-circ {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        transition: all 0.25s ease;
+      }
+      .social-circ:hover {
+        background: var(--brass);
+        border-color: var(--brass);
+      }
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        margin-top: 2.6rem;
+        padding-top: 1.4rem;
+        font-size: 0.8rem;
+        color: #8a9186;
+      }
+
+      /* ===== Floating elements ===== */
+      .fab {
+        position: fixed;
+        z-index: 1050;
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 12px 26px -8px rgba(20, 38, 31, 0.4);
+        transition: all 0.25s ease;
+      }
+      .fab-whatsapp {
+        bottom: 24px;
+        left: 24px;
+        background: #25d366;
+        color: #fff;
+        font-size: 1.4rem;
+      }
+      .fab-top {
+        bottom: 24px;
+        right: 24px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 1.1rem;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+      }
+      .fab-top.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+      }
+      .fab:hover {
+        transform: translateY(-3px) scale(1.05);
+      }
+
+      /* Toast */
+      .toast-custom {
+        position: fixed;
+        top: 100px;
+        right: 24px;
+        z-index: 1100;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 1rem 1.2rem;
+        box-shadow: 0 20px 40px -16px rgba(20, 38, 31, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        transform: translateX(120%);
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .toast-custom.show {
+        transform: translateX(0);
+      }
+      .toast-custom .ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #e7f2e5;
+        color: #3c7a4e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .swiper-pagination-bullet {
+        background: var(--ink);
+        opacity: 0.25;
+      }
+      .swiper-pagination-bullet-active {
+        opacity: 1;
+        background: var(--brass);
+      }
+
+      @media (max-width: 991px) {
+        .hero-blob {
+          width: 420px;
+          height: 420px;
+          top: -80px;
+          right: -140px;
+        }
+        .hero {
+          padding-top: 6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announce text-center">
+      <i class="bi bi-leaf"></i> Free carbon-neutral shipping on orders over
+      ₹2,500 &nbsp;·&nbsp; 30-day easy returns
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+      <div class="container">
+        <a class="brand-mark" href="#">Verd<span>ó</span>ra</a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navMain"
+        >
+          <i class="bi bi-list fs-2"></i>
+        </button>
+        <div class="collapse navbar-collapse" id="navMain">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#">Shop</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#categories"
+                >Categories</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#offers">Offers</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#">Brands</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#">Journal</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="#">About</a>
+            </li>
+          </ul>
+          <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+            <a href="#" class="icon-btn d-none d-md-inline-flex"
+              ><i class="bi bi-search"></i
+            ></a>
+            <a href="#" class="icon-btn"><i class="bi bi-person"></i></a>
+            <a href="#" class="icon-btn"
+              ><i class="bi bi-heart"></i><span class="badge-count">3</span></a
+            >
+            <a href="#" class="icon-btn" id="cartBtn"
+              ><i class="bi bi-bag"></i><span class="badge-count">2</span></a
+            >
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-blob"></div>
+      <div class="container position-relative">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6" data-aos="fade-up">
+            <p class="eyebrow mb-3">SS26 Collection · Made to last</p>
+            <h1 class="hero-headline">
+              Considered goods, <em>consciously</em> made.
+            </h1>
+            <p
+              class="fs-5 text-secondary mt-3 mb-4"
+              style="max-width: 460px; color: var(--stone-soft) !important"
+            >
+              Home, kitchen and everyday essentials sourced from small workshops
+              and certified sustainable makers — built to outlast trend cycles.
+            </p>
+            <div class="d-flex gap-3 flex-wrap">
+              <a href="#bestsellers" class="btn-ink ripple">Shop bestsellers</a>
+              <a href="#" class="btn-outline-ink ripple">Our sourcing story</a>
+            </div>
+
+            <div class="row trust-strip">
+              <div class="col-4 item">
+                <i class="bi bi-recycle d-block mb-1"></i>92% recycled packaging
+              </div>
+              <div class="col-4 item">
+                <i class="bi bi-award d-block mb-1"></i>Fair-trade certified
+              </div>
+              <div class="col-4 item">
+                <i class="bi bi-truck d-block mb-1"></i>Ships in 24 hrs
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="150">
+            <div class="hero-img-wrap">
+              <img
+                src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=80"
+                alt="Sustainable home goods styled shot"
+              />
+            </div>
+            <div class="hero-tag d-none d-md-flex">
+              <span class="num">4.9</span>
+              <div>
+                <div class="testi-stars mb-0">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i>
+                </div>
+                <small class="text-secondary">12,400+ reviews</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><div class="stitch-divider mt-4"></div></div>
+
+    <!-- FEATURED CATEGORIES -->
+    <section class="section-pad" id="categories">
+      <div class="container">
+        <div
+          class="section-head d-flex justify-content-between align-items-end flex-wrap gap-3"
+          data-aos="fade-up"
+        >
+          <div>
+            <p class="eyebrow">Shop by room</p>
+            <h2>Find your category</h2>
+          </div>
+          <a href="#" class="btn-outline-ink"
+            >View all categories <i class="bi bi-arrow-up-right"></i
+          ></a>
+        </div>
+        <div class="row g-3">
+          <div class="col-lg-6" data-aos="fade-up">
+            <div class="cat-tile tall">
+              <img
+                src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=800&q=80"
+                alt="Kitchen category"
+              />
+              <div class="p">
+                <small>42 collections</small>
+                <h5>Kitchen &amp; Dining</h5>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="row g-3 h-100">
+              <div class="col-6" data-aos="fade-up" data-aos-delay="80">
+                <div class="cat-tile">
+                  <img
+                    src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&q=80"
+                    alt="Home decor"
+                  />
+                  <div class="p">
+                    <small>28 collections</small>
+                    <h5>Home &amp; Decor</h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6" data-aos="fade-up" data-aos-delay="140">
+                <div class="cat-tile">
+                  <img
+                    src="https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=600&q=80"
+                    alt="Fashion"
+                  />
+                  <div class="p">
+                    <small>36 collections</small>
+                    <h5>Fashion</h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6" data-aos="fade-up" data-aos-delay="80">
+                <div class="cat-tile">
+                  <img
+                    src="https://images.unsplash.com/photo-1556228720-195a672e8a03?w=600&q=80"
+                    alt="Beauty"
+                  />
+                  <div class="p">
+                    <small>19 collections</small>
+                    <h5>Beauty</h5>
+                  </div>
+                </div>
+              </div>
+              <div class="col-6" data-aos="fade-up" data-aos-delay="140">
+                <div class="cat-tile">
+                  <img
+                    src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600&q=80"
+                    alt="Sports"
+                  />
+                  <div class="p">
+                    <small>15 collections</small>
+                    <h5>Outdoor &amp; Sport</h5>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLASH SALE -->
+    <section id="offers">
+      <div class="container">
+        <div class="flash-band" data-aos="fade-up">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+              <p class="eyebrow">Limited-time · Ends soon</p>
+              <h2 class="text-white">Harvest Flash Sale — up to 40% off</h2>
+              <p style="color: #b7bfb4">
+                Seasonal overstock on kitchenware &amp; woven home goods. While
+                stock lasts.
+              </p>
+              <a
+                href="#"
+                class="btn-ink"
+                style="background: var(--brass); border-color: var(--brass)"
+                >Shop the sale</a
+              >
+            </div>
+            <div class="col-lg-7">
+              <div class="countdown justify-content-lg-end">
+                <div class="box"><b id="cd-days">03</b><span>Days</span></div>
+                <div class="box"><b id="cd-hours">12</b><span>Hours</span></div>
+                <div class="box"><b id="cd-mins">45</b><span>Mins</span></div>
+                <div class="box"><b id="cd-secs">09</b><span>Secs</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BESTSELLERS -->
+    <section class="section-pad" id="bestsellers">
+      <div class="container">
+        <div
+          class="section-head d-flex justify-content-between align-items-end flex-wrap gap-3"
+          data-aos="fade-up"
+        >
+          <div>
+            <p class="eyebrow">Loved by 12k+ customers</p>
+            <h2>Bestselling essentials</h2>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="icon-btn bestseller-prev">
+              <i class="bi bi-arrow-left"></i>
+            </button>
+            <button class="icon-btn bestseller-next">
+              <i class="bi bi-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="swiper bestseller-swiper" data-aos="fade-up">
+          <div class="swiper-wrapper pb-4">
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-media">
+                  <span class="badge-discount">-20%</span>
+                  <button class="wish-btn"><i class="bi bi-heart"></i></button>
+                  <img
+                    class="img-a"
+                    src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=500&q=80"
+                    alt="Ceramic pour-over set"
+                  />
+                  <img
+                    class="img-b"
+                    src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=80"
+                    alt="Ceramic pour-over set alt"
+                  />
+                  <button class="quickview-btn">Quick view</button>
+                </div>
+                <div class="product-body">
+                  <span class="ticket">₹1,439</span>
+                  <div class="brand-label">Kiln &amp; Co.</div>
+                  <div class="product-title">Stoneware Pour-Over Set</div>
+                  <div class="rating-row">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-half"></i><span>(214)</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <div class="price-row">
+                      <span class="price-now">₹1,439</span
+                      ><span class="price-old">₹1,799</span>
+                    </div>
+                    <button class="add-cart-btn">
+                      <i class="bi bi-plus-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-media">
+                  <span class="badge-stock">Only 4 left</span>
+                  <button class="wish-btn active">
+                    <i class="bi bi-heart-fill"></i>
+                  </button>
+                  <img
+                    class="img-a"
+                    src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=500&q=80"
+                    alt="Woven storage basket"
+                  />
+                  <img
+                    class="img-b"
+                    src="https://images.unsplash.com/photo-1616627561950-9f746e330187?w=500&q=80"
+                    alt="Woven storage basket alt"
+                  />
+                  <button class="quickview-btn">Quick view</button>
+                </div>
+                <div class="product-body">
+                  <span class="ticket">₹2,199</span>
+                  <div class="brand-label">Reed &amp; Rattan</div>
+                  <div class="product-title">Handwoven Seagrass Basket</div>
+                  <div class="rating-row">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i><span>(89)</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <div class="price-row">
+                      <span class="price-now">₹2,199</span>
+                    </div>
+                    <button class="add-cart-btn">
+                      <i class="bi bi-plus-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-media">
+                  <span class="badge-discount">-15%</span>
+                  <button class="wish-btn"><i class="bi bi-heart"></i></button>
+                  <img
+                    class="img-a"
+                    src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=500&q=80"
+                    alt="Linen bedding set"
+                  />
+                  <img
+                    class="img-b"
+                    src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=500&q=80"
+                    alt="Linen bedding set alt"
+                  />
+                  <button class="quickview-btn">Quick view</button>
+                </div>
+                <div class="product-body">
+                  <span class="ticket">₹3,825</span>
+                  <div class="brand-label">Fieldstone Linen</div>
+                  <div class="product-title">Washed Linen Duvet Set</div>
+                  <div class="rating-row">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i><i class="bi bi-star"></i
+                    ><span>(156)</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <div class="price-row">
+                      <span class="price-now">₹3,825</span
+                      ><span class="price-old">₹4,499</span>
+                    </div>
+                    <button class="add-cart-btn">
+                      <i class="bi bi-plus-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-media">
+                  <button class="wish-btn"><i class="bi bi-heart"></i></button>
+                  <img
+                    class="img-a"
+                    src="https://images.unsplash.com/photo-1584727638096-042c45049ebe?w=500&q=80"
+                    alt="Bamboo cutlery set"
+                  />
+                  <img
+                    class="img-b"
+                    src="https://images.unsplash.com/photo-1584990347449-a923b6f0cd1a?w=500&q=80"
+                    alt="Bamboo cutlery set alt"
+                  />
+                  <button class="quickview-btn">Quick view</button>
+                </div>
+                <div class="product-body">
+                  <span class="ticket">₹899</span>
+                  <div class="brand-label">Grove Goods</div>
+                  <div class="product-title">Bamboo Travel Cutlery Set</div>
+                  <div class="rating-row">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i><span>(302)</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <div class="price-row">
+                      <span class="price-now">₹899</span>
+                    </div>
+                    <button class="add-cart-btn">
+                      <i class="bi bi-plus-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="product-card">
+                <div class="product-media">
+                  <span class="badge-discount">-25%</span>
+                  <button class="wish-btn"><i class="bi bi-heart"></i></button>
+                  <img
+                    class="img-a"
+                    src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=500&q=80"
+                    alt="Wool throw blanket"
+                  />
+                  <img
+                    class="img-b"
+                    src="https://images.unsplash.com/photo-1600166898405-da9535204843?w=500&q=80"
+                    alt="Wool throw blanket alt"
+                  />
+                  <button class="quickview-btn">Quick view</button>
+                </div>
+                <div class="product-body">
+                  <span class="ticket">₹2,624</span>
+                  <div class="brand-label">Highland Wool Co.</div>
+                  <div class="product-title">Recycled Wool Throw</div>
+                  <div class="rating-row">
+                    <i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-fill"></i
+                    ><i class="bi bi-star-half"></i><span>(74)</span>
+                  </div>
+                  <div
+                    class="d-flex justify-content-between align-items-center"
+                  >
+                    <div class="price-row">
+                      <span class="price-now">₹2,624</span
+                      ><span class="price-old">₹3,499</span>
+                    </div>
+                    <button class="add-cart-btn">
+                      <i class="bi bi-plus-lg"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="section-pad" style="background: var(--paper-dim)">
+      <div class="container">
+        <div
+          class="section-head text-center mx-auto"
+          style="max-width: 560px"
+          data-aos="fade-up"
+        >
+          <p class="eyebrow">Our promise</p>
+          <h2>Why shop with Verdóra</h2>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="0">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="bi bi-tree"></i></div>
+              <h6 class="fw-bold" style="color: var(--ink)">
+                Traceable sourcing
+              </h6>
+              <p class="small text-secondary mb-0">
+                Every maker verified, every material logged.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="80">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="bi bi-arrow-repeat"></i></div>
+              <h6 class="fw-bold" style="color: var(--ink)">
+                Easy 30-day returns
+              </h6>
+              <p class="small text-secondary mb-0">
+                Free returns, no questions, no fine print.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="160">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+              <h6 class="fw-bold" style="color: var(--ink)">Secure checkout</h6>
+              <p class="small text-secondary mb-0">
+                Encrypted payments, every method supported.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-6" data-aos="fade-up" data-aos-delay="240">
+            <div class="feature-item">
+              <div class="feature-icon"><i class="bi bi-headset"></i></div>
+              <h6 class="fw-bold" style="color: var(--ink)">Human support</h6>
+              <p class="small text-secondary mb-0">
+                Real people on chat, 7 days a week.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANDS -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-head text-center" data-aos="fade-up">
+          <p class="eyebrow">Featured makers</p>
+        </div>
+        <div class="row g-3 text-center">
+          <div class="col-6 col-md-2" data-aos="fade-up">
+            <div class="brand-strip">Kiln&amp;Co</div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="60">
+            <div class="brand-strip">Fieldstone</div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="120">
+            <div class="brand-strip">Grove Goods</div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="180">
+            <div class="brand-strip">Reed&amp;Rattan</div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="240">
+            <div class="brand-strip">Highland Wool</div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="fade-up" data-aos-delay="300">
+            <div class="brand-strip">Loam Studio</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="section-pad" style="background: var(--paper-dim)">
+      <div class="container">
+        <div
+          class="section-head text-center mx-auto"
+          style="max-width: 560px"
+          data-aos="fade-up"
+        >
+          <p class="eyebrow">From our customers</p>
+          <h2>Real homes, real reviews</h2>
+        </div>
+        <div class="swiper testi-swiper" data-aos="fade-up">
+          <div class="swiper-wrapper pb-5">
+            <div class="swiper-slide">
+              <div class="testi-card">
+                <div class="testi-stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="testi-quote">
+                  "The pour-over set arrived better packaged than furniture I've
+                  bought — and it's genuinely become part of my morning ritual."
+                </p>
+                <div class="testi-person">
+                  <img
+                    class="testi-avatar"
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80"
+                    alt="Customer avatar"
+                  />
+                  <div>
+                    <b style="color: var(--ink); font-size: 0.9rem"
+                      >Ananya R.</b
+                    >
+                    <div class="small text-secondary">Verified purchase</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="testi-card">
+                <div class="testi-stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-half"></i>
+                </div>
+                <p class="testi-quote">
+                  "Loved being able to see exactly which cooperative wove my
+                  basket. Small detail, but it changed how I shop."
+                </p>
+                <div class="testi-person">
+                  <img
+                    class="testi-avatar"
+                    src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80"
+                    alt="Customer avatar"
+                  />
+                  <div>
+                    <b style="color: var(--ink); font-size: 0.9rem"
+                      >Devraj M.</b
+                    >
+                    <div class="small text-secondary">Verified purchase</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="testi-card">
+                <div class="testi-stars">
+                  <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i
+                  ><i class="bi bi-star-fill"></i>
+                </div>
+                <p class="testi-quote">
+                  "Customer support helped me pick the right duvet weight over
+                  chat in five minutes flat. Genuinely impressed."
+                </p>
+                <div class="testi-person">
+                  <img
+                    class="testi-avatar"
+                    src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100&q=80"
+                    alt="Customer avatar"
+                  />
+                  <div>
+                    <b style="color: var(--ink); font-size: 0.9rem">Priya S.</b>
+                    <div class="small text-secondary">Verified purchase</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTAGRAM GALLERY -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-head text-center" data-aos="fade-up">
+          <p class="eyebrow">@verdora.home</p>
+          <h2>Shop the feed</h2>
+        </div>
+        <div class="row g-3">
+          <div class="col-6 col-md-2" data-aos="zoom-in">
+            <div class="insta-tile">
+              <img
+                src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?w=300&q=80"
+                alt="Instagram post"
+              />
+            </div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="60">
+            <div class="insta-tile">
+              <img
+                src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=300&q=80"
+                alt="Instagram post"
+              />
+            </div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="120">
+            <div class="insta-tile">
+              <img
+                src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=300&q=80"
+                alt="Instagram post"
+              />
+            </div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="180">
+            <div class="insta-tile">
+              <img
+                src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=300&q=80"
+                alt="Instagram post"
+              />
+            </div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="240">
+            <div class="insta-tile">
+              <img
+                src="https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=300&q=80"
+                alt="Instagram post"
+              />
+            </div>
+          </div>
+          <div class="col-6 col-md-2" data-aos="zoom-in" data-aos-delay="300">
+            <div class="insta-tile">
+              <img
+                src="https://images.unsplash.com/photo-1584727638096-042c45049ebe?w=300&q=80"
+                alt="Instagram post"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER -->
+    <section class="pb-5">
+      <div class="container">
+        <div class="newsletter text-center" data-aos="fade-up">
+          <p class="eyebrow" style="color: var(--brass-soft)">
+            Stay considered
+          </p>
+          <h2 class="text-white mb-2">Get 10% off your first order</h2>
+          <p style="color: #b7bfb4; max-width: 480px; margin: 0 auto 1.6rem">
+            Restock alerts, new maker drops and seasonal guides — once a week,
+            never more.
+          </p>
+          <form
+            class="d-flex justify-content-center flex-wrap gap-2"
+            style="max-width: 420px; margin: 0 auto"
+            onsubmit="return false;"
+          >
+            <div class="d-flex flex-grow-1">
+              <input
+                type="email"
+                class="form-control flex-grow-1"
+                placeholder="you@email.com"
+                required
+              />
+              <button class="btn-ink ripple" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <a
+              class="brand-mark d-inline-block mb-3"
+              href="#"
+              style="color: #fff"
+              >Verd<span>ó</span>ra</a
+            >
+            <p class="small" style="color: #9ca398; max-width: 320px">
+              A considered marketplace for sustainably sourced home, kitchen and
+              lifestyle goods — built to outlast trend cycles.
+            </p>
+            <div class="d-flex gap-2 mt-3">
+              <a href="#" class="social-circ"
+                ><i class="bi bi-instagram"></i
+              ></a>
+              <a href="#" class="social-circ"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-circ"
+                ><i class="bi bi-pinterest"></i
+              ></a>
+              <a href="#" class="social-circ"
+                ><i class="bi bi-twitter-x"></i
+              ></a>
+            </div>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h6>Shop</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2">
+              <li><a href="#">Kitchen</a></li>
+              <li><a href="#">Home &amp; Decor</a></li>
+              <li><a href="#">Fashion</a></li>
+              <li><a href="#">Beauty</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h6>Company</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2">
+              <li><a href="#">Our story</a></li>
+              <li><a href="#">Sustainability</a></li>
+              <li><a href="#">Journal</a></li>
+              <li><a href="#">Careers</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h6>Support</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2">
+              <li><a href="#">Track order</a></li>
+              <li><a href="#">Returns</a></li>
+              <li><a href="#">FAQ</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <div class="col-6 col-lg-2">
+            <h6>Get in touch</h6>
+            <ul class="list-unstyled d-flex flex-column gap-2 small">
+              <li><i class="bi bi-envelope me-1"></i> hello@verdora.co</li>
+              <li><i class="bi bi-telephone me-1"></i> +91 98765 43210</li>
+              <li><i class="bi bi-geo-alt me-1"></i> Lucknow, India</li>
+            </ul>
+          </div>
+        </div>
+        <div
+          class="footer-bottom d-flex justify-content-between flex-wrap gap-2"
+        >
+          <span
+            >© 2026 Verdóra. All rights reserved. — Prototype for design
+            review.</span
+          >
+          <span
+            ><i class="bi bi-shield-check me-1"></i>Secure checkout &nbsp;
+            <i class="bi bi-truck ms-2 me-1"></i>Free returns</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- FLOATING BUTTONS -->
+    <a href="#" class="fab fab-whatsapp"><i class="bi bi-whatsapp"></i></a>
+    <button class="fab fab-top" id="toTop">
+      <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- TOAST -->
+    <div class="toast-custom" id="toast">
+      <div class="ic"><i class="bi bi-check-lg"></i></div>
+      <div>
+        <b style="color: var(--ink); font-size: 0.9rem">Added to cart</b>
+        <div class="small text-secondary">Item saved to your bag</div>
+      </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      AOS.init({ duration: 700, once: true, easing: "ease-out-cubic" });
+
+      // Bestseller swiper
+      const bestSwiper = new Swiper(".bestseller-swiper", {
+        slidesPerView: 1.15,
+        spaceBetween: 20,
+        breakpoints: {
+          576: { slidesPerView: 2.2 },
+          992: { slidesPerView: 3.2 },
+          1200: { slidesPerView: 4 },
+        },
+        navigation: { nextEl: ".bestseller-next", prevEl: ".bestseller-prev" },
+      });
+
+      // Testimonial swiper
+      new Swiper(".testi-swiper", {
+        slidesPerView: 1,
+        spaceBetween: 20,
+        loop: true,
+        autoplay: { delay: 4500, disableOnInteraction: false },
+        breakpoints: { 768: { slidesPerView: 2 }, 992: { slidesPerView: 3 } },
+      });
+
+      // Wishlist toggle
+      document.querySelectorAll(".wish-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          btn.classList.toggle("active");
+          const icon = btn.querySelector("i");
+          icon.classList.toggle("bi-heart");
+          icon.classList.toggle("bi-heart-fill");
+        });
+      });
+
+      // Add to cart -> toast
+      const toast = document.getElementById("toast");
+      document.querySelectorAll(".add-cart-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          toast.classList.add("show");
+          clearTimeout(window._toastTimer);
+          window._toastTimer = setTimeout(
+            () => toast.classList.remove("show"),
+            2600,
+          );
+        });
+      });
+
+      // Ripple position
+      document.querySelectorAll(".ripple").forEach((el) => {
+        el.addEventListener("pointerdown", (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--rx", e.clientX - r.left + "px");
+          el.style.setProperty("--ry", e.clientY - r.top + "px");
+        });
+      });
+
+      // Countdown timer
+      function startCountdown() {
+        const end =
+          new Date().getTime() +
+          3 * 24 * 60 * 60 * 1000 +
+          12 * 60 * 60 * 1000 +
+          45 * 60 * 1000 +
+          9 * 1000;
+        function tick() {
+          const now = new Date().getTime();
+          let diff = Math.max(0, end - now);
+          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+          const h = Math.floor(
+            (diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+          );
+          const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+          const s = Math.floor((diff % (1000 * 60)) / 1000);
+          document.getElementById("cd-days").textContent = String(d).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("cd-hours").textContent = String(h).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("cd-mins").textContent = String(m).padStart(
+            2,
+            "0",
+          );
+          document.getElementById("cd-secs").textContent = String(s).padStart(
+            2,
+            "0",
+          );
+        }
+        tick();
+        setInterval(tick, 1000);
+      }
+      startCountdown();
+
+      // Scroll to top button
+      const toTopBtn = document.getElementById("toTop");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 500) {
+          toTopBtn.classList.add("show");
+        } else {
+          toTopBtn.classList.remove("show");
+        }
+      });
+      toTopBtn.addEventListener("click", () =>
+        window.scrollTo({ top: 0, behavior: "smooth" }),
+      );
+    </script>
+  </body>
+</html>
